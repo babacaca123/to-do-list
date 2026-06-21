@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #f6f5f3;
+  --surface: #ffffff;
+  --ink: #1f2421;
+  --ink-soft: #6b6f6c;
+  --line: #e4e2de;
+  --accent: #2f6f4f;
+  --accent-soft: #e7f0ea;
+  --danger: #b5483d;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+#container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 48px auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 720px) {
+  #container {
+    grid-template-columns: 1fr;
+  }
+}
+
+#todo-container,
+#projects-container {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+#todo-header,
+#projects-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+#todo-header h2,
+#projects-header h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  flex: 1;
+}
+
+#projects-dropdown-menu select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+#new-todo,
+#new-project-todo {
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  line-height: 1;
+  background: var(--accent);
+  color: white;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+#new-todo:hover,
+#new-project-todo:hover {
+  background: #265c41;
+}
+
+#new-project {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  padding: 6px 12px;
+}
+
+#new-project:hover {
+  background: #d9ebe0;
+}
+
+/* todo / project-todo cards */
+#todo-list,
+#project-todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#todo-list > div,
+#project-todo-list > div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto auto;
+  gap: 2px 12px;
+  align-items: center;
+  background: var(--bg);
+}
+
+#todo-list > div > p,
+#project-todo-list > div > p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* title = first <p>, make it stand out */
+#todo-list > div > p:first-of-type,
+#project-todo-list > div > p:first-of-type {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  grid-column: 1;
+}
+
+#todo-list > div > button,
+#project-todo-list > div > button {
+  grid-row: 1 / span 4;
+  grid-column: 2;
+  background: transparent;
+  color: var(--danger);
+  font-size: 1.3rem;
+  width: 56px;
+  height: 28px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+#todo-list > div > button:hover,
+#project-todo-list > div > button:hover {
+  background: #f6e6e3;
+}
+
+/* empty state */
+#current-project-name {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* popup / modal */
+#popup-container:not(:empty) {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 36, 33, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+
+#popup-container > div {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+#popup-container input,
+#popup-container select {
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+#popup-container input:focus,
+#popup-container select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#popup-container button {
+  background: var(--accent);
+  color: white;
+  padding: 10px;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+#popup-container button:hover {
+  background: #265c41;
+}
