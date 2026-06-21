@@ -226,3 +226,20 @@ button:active {
 #popup-container button:hover {
   background: #265c41;
 }
+
+#reset-all {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  z-index: 10;
+}
+
+#reset-all:hover {
+  background: var(--danger);
+  color: white;
+}

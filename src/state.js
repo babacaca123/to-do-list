@@ -42,4 +42,9 @@ let projects = [];
     projects = loadedProjects
   }
 
-  export {getAllTodos, getTodosByProject, getUnassignedTodos, getAllProjects, deleteTodo, deleteProject, addProject, addTodo, loadState};
+  function resetAll(){
+    todos = [];
+    projects = [];
+  }
+
+  export {getAllTodos, getTodosByProject, getUnassignedTodos, getAllProjects, deleteTodo, deleteProject, addProject, addTodo, loadState, resetAll};

@@ -1,4 +1,4 @@
-import { addProject, addTodo, deleteTodo, getAllProjects, getAllTodos, getTodosByProject } from './state.js';
+import { addProject, addTodo, deleteTodo, getAllProjects, getAllTodos, getTodosByProject, resetAll } from './state.js';
 import { saveToStorage } from './storage.js';
 
 
@@ -18,6 +18,15 @@ newProjectTodo.addEventListener("click", () => {
     const dropdown = document.querySelector("#projects-dropdown-menu select");
       const currentProjectId = dropdown.value;
     openAddProjectTodoModal(currentProjectId);
+    });
+
+
+    const resetButton = document.getElementById("reset-all");
+    resetButton.addEventListener("click", () => {
+      resetAll();
+      saveToStorage();
+      renderTodos();
+      renderProjects();
     });
 
 
@@ -189,11 +198,15 @@ function renderProjects(){
         
         renderProjectTodos(projects[0].id);
 
+        currentProjectName.textContent = `${projects[0].name}'s To Do List`;
+
         const dropdownSelector = document.createElement("select")
         projectDropDown.appendChild(dropdownSelector)
 
         dropdownSelector.addEventListener('change', () => {
             renderProjectTodos(dropdownSelector.value);
+            const selectedProject = projects.find(project => project.id === dropdownSelector.value);
+            currentProjectName.textContent = `${selectedProject.name}'s To Do List`;
           });
 
         projects.forEach(project => {
